@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+.container {
+    width: 300px;
+    margin: 50px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+input, textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 8px;
+    background: #2d89ef;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.message {
+    color: red;
+    font-size: 14px;
+}
+
+.reports div {
+    border: 1px solid #ccc;
+    margin-bottom: 8px;
+    padding: 5px;
+}
