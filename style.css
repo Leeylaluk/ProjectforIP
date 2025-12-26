@@ -1,37 +1,97 @@
+
 body {
-    background: #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .container {
-    width: 300px;
-    margin: 50px auto;
+    width: 90%;
+    max-width: 400px;
+    margin: 40px auto;
     background: white;
-    padding: 20px;
-    border-radius: 8px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
 }
+
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
 
 input, textarea {
     width: 100%;
-    margin-bottom: 10px;
-    padding: 6px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #2d89ef;
+    box-shadow: 0 0 0 3px rgba(45, 137, 239, 0.2);
 }
 
 button {
     width: 100%;
-    padding: 8px;
+    padding: 14px;
     background: #2d89ef;
     color: white;
     border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
 }
 
 .message {
-    color: red;
+    color: #e74c3c;
     font-size: 14px;
+    text-align: center;
+    margin: 15px 0;
+    min-height: 20px;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #2d89ef;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+.reports {
+    margin-top: 20px;
 }
 
 .reports div {
-    border: 1px solid #ccc;
-    margin-bottom: 8px;
-    padding: 5px;
+    background: #f8fbff;
+    border: 1px solid #dbe5f1;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.reports button {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 14px;
+    margin-top: 12px;
+    background: #e74c3c;
 }
