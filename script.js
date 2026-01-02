@@ -1,51 +1,51 @@
-let users = JSON.parse(localStorage.getItem('users')) || [];
-let reports = JSON.parse(localStorage.getItem('reports')) || [];
+let users = JSON.parse(localStorage.getItem('users')) || []
+let reports = JSON.parse(localStorage.getItem('reports')) || []
+let registerBtn = document.querySelector('.register-btn')
 
 
-let registerBtn = document.querySelector('.register-btn');
-if (registerBtn) {
+function initRegistration() {
+    const registerBtn = document.querySelector('.register-btn')
+    if (!registerBtn) return
+
     registerBtn.addEventListener('click', () => {
-        const messageEl = document.querySelector('.message');
-        messageEl.textContent = '';
+        const messageEl = document.querySelector('.message')
+        messageEl.textContent = ''
 
-        const fio = document.querySelector('.fio').value.trim();
-        const phone = document.querySelector('.phone').value.trim();
-        const email = document.querySelector('.email').value.trim();
-        const login = document.querySelector('.login').value.trim();
-        const password = document.querySelector('.password').value.trim();
-
-
-        document.querySelectorAll('input').forEach(input => input.style.borderColor = '');
-
-        let hasError = false;
+        const fio = document.querySelector('.fio').value.trim()
+        const phone = document.querySelector('.phone').value.trim()
+        const email = document.querySelector('.email').value.trim()
+        const login = document.querySelector('.login').value.trim()
+        const password = document.querySelector('.password').value.trim()
+        document.querySelectorAll('input').forEach(input => input.style.borderColor = '')
+        let hasError = false
 
         if (!fio) {
-            document.querySelector('.fio').style.borderColor = 'red';
-            messageEl.textContent = 'Пожалуйста, введите ФИО';
+            document.querySelector('.fio').style.borderColor = 'red'
+            messageEl.textContent = 'Пожалуйста, введите ФИО'
             hasError = true;
         } else if (!phone) {
-            document.querySelector('.phone').style.borderColor = 'red';
-            messageEl.textContent = 'Пожалуйста, введите телефон';
+            document.querySelector('.phone').style.borderColor = 'red'
+            messageEl.textContent = 'Пожалуйста, введите телефон'
             hasError = true;
         } else if (!email) {
-            document.querySelector('.email').style.borderColor = 'red';
-            messageEl.textContent = 'Пожалуйста, введите email';
+            document.querySelector('.email').style.borderColor = 'red'
+            messageEl.textContent = 'Пожалуйста, введите email'
             hasError = true;
         } else if (!login) {
-            document.querySelector('.login').style.borderColor = 'red';
-            messageEl.textContent = 'Пожалуйста, введите логин';
+            document.querySelector('.login').style.borderColor = 'red'
+            messageEl.textContent = 'Пожалуйста, введите логин'
             hasError = true;
         } else if (!password) {
-            document.querySelector('.password').style.borderColor = 'red';
-            messageEl.textContent = 'Пожалуйста, введите пароль';
+            document.querySelector('.password').style.borderColor = 'red'
+            messageEl.textContent = 'Пожалуйста, введите пароль'
             hasError = true;
         }
 
         if (hasError) return;
 
         if (users.some(u => u.login === login)) {
-            messageEl.textContent = 'Логин уже занят';
-            document.querySelector('.login').style.borderColor = 'red';
+            messageEl.textContent = 'Логин уже занят'
+            document.querySelector('.login').style.borderColor = 'red'
             return;
         }
 
@@ -57,20 +57,20 @@ if (registerBtn) {
     });
 }
 
-let loginBtn = document.querySelector('.login-btn');
+let loginBtn = document.querySelector('.login-btn')
 if (loginBtn) {
     loginBtn.addEventListener('click', () => {
-        const messageEl = document.querySelector('.message');
-        messageEl.textContent = '';
+        const messageEl = document.querySelector('.message')
+        messageEl.textContent = ''
 
-        const login = document.querySelector('.login').value.trim();
-        const password = document.querySelector('.password').value.trim();
+        const login = document.querySelector('.login').value.trim()
+        const password = document.querySelector('.password').value.trim()
 
-        document.querySelectorAll('input').forEach(input => input.style.borderColor = '');
+        document.querySelectorAll('input').forEach(input => input.style.borderColor = '')
 
         if (!login && !password) {
-            messageEl.textContent = 'Пожалуйста, заполните все поля';
-            document.querySelector('.login').style.borderColor = 'red';
+            messageEl.textContent = 'Пожалуйста, заполните все поля'
+            document.querySelector('.login').style.borderColor = 'red'
             document.querySelector('.password').style.borderColor = 'red';
             return;
         }
